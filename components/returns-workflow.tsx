@@ -1,8 +1,6 @@
 "use client";
 
 import {
-  CalendarClock,
-  CheckCircle2,
   ChevronDown,
   CircleAlert,
   ExternalLink,
@@ -10,7 +8,6 @@ import {
   Loader2,
   RotateCcw,
   Search,
-  Sparkles,
 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -18,7 +15,6 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { PoweredByPricemend } from "@/components/powered-by-pricemend";
 import {
   ErrorPanel,
-  Eyebrow,
   Provenance,
   RiskBadge,
   WarningList,
@@ -192,34 +188,33 @@ export function ReturnsWorkflow() {
   );
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-8">
       <div>
-        <Eyebrow>03 · Return intelligence</Eyebrow>
-        <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Know your return window.</h1>
+        <p className="text-xs text-muted-foreground">03 · Return intelligence</p>
+        <h1 className="mt-2 text-[30px] font-medium tracking-tight">Know your return window</h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
           Pricemend coordinates retailer lookup, policy, eligibility, deadline and statutory-rights checks to tell you
           whether a purchase still qualifies and what it will cost.
         </p>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-medium text-muted-foreground">Demo scenarios:</span>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground">
+        <span>Examples</span>
         {RETURNS_DEMOS.map((demo) => (
           <button
             key={demo.id}
             type="button"
             onClick={() => applyDemo(demo.id)}
             title={demo.description}
-            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3 py-1 text-xs font-medium text-foreground/80 transition-colors hover:border-emerald-500/40 hover:text-emerald-700 dark:bg-card/60 dark:hover:text-emerald-400"
+            className="text-foreground/80 underline decoration-border underline-offset-4 transition-colors duration-150 hover:text-foreground"
           >
-            <Sparkles className="size-3 text-emerald-600 dark:text-emerald-400" />
             {demo.label}
           </button>
         ))}
       </div>
 
-      <Card className="border-border/70 bg-white dark:bg-card/60">
-        <CardContent className="p-5 sm:p-6">
+      <Card>
+        <CardContent className="p-5">
           <form onSubmit={submit} className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="relative">
@@ -227,22 +222,20 @@ export function ReturnsWorkflow() {
                   Retailer
                 </Label>
                 <div className="relative">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+                  <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" strokeWidth={1.5} />
                   <Input
                     id="return-retailer"
                     value={form.retailer}
                     onChange={(event) => set("retailer", event.target.value)}
-                    placeholder="Search 1,000+ retailers…"
+                    placeholder="Search 1,000+ retailers"
                     className="pl-9"
                     autoComplete="off"
                     required
                   />
                 </div>
-                {loadingStores && (
-                  <p className="mt-1 text-[11px] text-muted-foreground">Looking up retailers…</p>
-                )}
+                {loadingStores && <p className="mt-1 text-xs text-muted-foreground">Looking up retailers</p>}
                 {showSuggestions && (
-                  <div className="absolute z-20 mt-1 w-full rounded-lg border border-border bg-popover p-1 shadow-lg">
+                  <div className="absolute z-20 mt-1 w-full rounded-lg border border-border bg-popover p-1 shadow-sm">
                     {suggestions.map((store) => (
                       <button
                         key={store.id}
@@ -251,12 +244,10 @@ export function ReturnsWorkflow() {
                           set("retailer", store.name);
                           setSuggestions([]);
                         }}
-                        className="flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-left text-xs hover:bg-muted"
+                        className="flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-left text-xs transition-colors duration-150 hover:bg-secondary"
                       >
                         <span className="font-medium">{store.name}</span>
-                        <span className="font-mono text-[10px] text-muted-foreground">
-                          {store.country ?? ""} · {store.id}
-                        </span>
+                        <span className="font-mono text-muted-foreground">{store.country ?? ""} · {store.id}</span>
                       </button>
                     ))}
                   </div>
@@ -278,7 +269,7 @@ export function ReturnsWorkflow() {
               <div>
                 <Label className="mb-1.5 block">Purchase channel</Label>
                 <Select value={form.channel} onValueChange={(value) => set("channel", value as typeof form.channel)}>
-                  <SelectTrigger>
+                  <SelectTrigger className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -290,7 +281,7 @@ export function ReturnsWorkflow() {
               <div>
                 <Label className="mb-1.5 block">Item condition</Label>
                 <Select value={form.condition} onValueChange={(value) => set("condition", value as typeof form.condition)}>
-                  <SelectTrigger>
+                  <SelectTrigger className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -302,7 +293,7 @@ export function ReturnsWorkflow() {
               </div>
               <div>
                 <Label htmlFor="price-paid" className="mb-1.5 block">
-                  Price paid (optional, for fee estimates)
+                  Price paid
                 </Label>
                 <Input
                   id="price-paid"
@@ -315,36 +306,36 @@ export function ReturnsWorkflow() {
                 />
               </div>
               <div className="flex flex-col justify-end gap-3">
-                <ToggleRow label="Loyalty / paid member" checked={form.member} onCheckedChange={(value) => set("member", value)} />
+                <ToggleRow label="Loyalty or paid member" checked={form.member} onCheckedChange={(value) => set("member", value)} />
                 {form.member && (
                   <Input
                     value={form.member_tier}
                     onChange={(event) => set("member_tier", event.target.value)}
-                    placeholder="Tier name (e.g. Plus, Total, Prime)"
-                    className="h-9 text-xs"
+                    placeholder="Tier name, e.g. Plus or Total"
+                    className="h-9 text-sm"
                   />
                 )}
               </div>
             </div>
 
-            <div className="grid gap-3 rounded-lg border border-border/60 bg-muted/20 p-3.5 sm:grid-cols-2">
+            <div className="grid gap-4 rounded-lg border border-border bg-background/50 p-4 sm:grid-cols-2">
               <ToggleRow
-                label="Include price-drop & statutory rights"
+                label="Include price-drop and statutory rights"
                 checked={form.include_statutory}
                 onCheckedChange={(value) => set("include_statutory", value)}
               />
               <ToggleRow
-                label="Prepare return steps & message"
+                label="Prepare return steps and message"
                 checked={form.prepare_return}
                 onCheckedChange={(value) => set("prepare_return", value)}
               />
             </div>
 
-            <div className="flex items-center justify-between gap-3 border-t border-border/70 pt-4">
-              <p className="text-xs text-muted-foreground">Orchestrates up to 7 live Pricemend checks.</p>
-              <Button type="submit" disabled={loading} className="min-w-40">
-                {loading ? <Loader2 className="mr-2 size-4 animate-spin" /> : <RotateCcw className="mr-2 size-4" />}
-                {loading ? "Checking…" : "Check return options"}
+            <div className="flex items-center justify-between gap-3 border-t border-border pt-4">
+              <p className="text-xs text-muted-foreground">Orchestrates up to 7 live Pricemend checks</p>
+              <Button type="submit" disabled={loading}>
+                {loading ? <Loader2 className="mr-2 size-4 animate-spin" /> : <RotateCcw className="mr-2 size-4" strokeWidth={1.5} />}
+                {loading ? "Checking" : "Check return options"}
               </Button>
             </div>
           </form>
@@ -375,7 +366,7 @@ function ToggleRow({
   onCheckedChange: (value: boolean) => void;
 }) {
   return (
-    <label className="flex cursor-pointer items-center justify-between gap-2 text-xs font-medium">
+    <label className="flex cursor-pointer items-center justify-between gap-2 text-sm">
       <span>{label}</span>
       <Switch checked={checked} onCheckedChange={onCheckedChange} />
     </label>
@@ -384,7 +375,7 @@ function ToggleRow({
 
 function ReturnsSkeleton() {
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <Skeleton className="h-28 w-full rounded-xl" />
       <Skeleton className="h-56 w-full rounded-xl" />
       <Skeleton className="h-40 w-full rounded-xl" />
@@ -399,17 +390,17 @@ function ReturnsResult({ response }: { response: ReturnsResponse }) {
     return (
       <div className="space-y-4">
         <WarningList warnings={response.warnings} />
-        <Card className="border-border/70 bg-white p-5 dark:bg-card/60">
-          <div className="flex items-start gap-3">
-            <CircleAlert className="mt-0.5 size-5 shrink-0 text-amber-600 dark:text-amber-400" />
+        <Card>
+          <CardContent className="flex items-start gap-3 p-5">
+            <CircleAlert className="mt-0.5 size-4 shrink-0 text-[var(--caution)]" strokeWidth={1.5} />
             <div>
-              <h2 className="text-sm font-semibold">Unsupported retailer</h2>
+              <h2 className="text-base font-medium">Unsupported retailer</h2>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                 Pricemend did not find a matching retailer for “{resolvedStore.query}”. Pick one of the supported stores
                 from the search suggestions above to get a policy-backed answer.
               </p>
             </div>
-          </div>
+          </CardContent>
         </Card>
       </div>
     );
@@ -424,97 +415,86 @@ function ReturnsResult({ response }: { response: ReturnsResponse }) {
   const remedy = str(get(eligibility, "remedy")) ?? str(get(deadline, "remedy"));
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <WarningList warnings={response.warnings} />
 
       <div
         className={
-          tone === "good"
-            ? "rounded-xl border border-emerald-500/25 bg-emerald-500/[0.06] p-5"
-            : tone === "bad"
-              ? "rounded-xl border border-rose-500/25 bg-rose-500/[0.06] p-5"
-              : "rounded-xl border border-border bg-white p-5 dark:bg-card/60"
+          tone === "bad"
+            ? "rounded-xl border border-border border-l-2 border-l-[var(--negative)] bg-card p-5"
+            : "rounded-xl border border-border border-l-2 border-l-[var(--signal)] bg-card p-5"
         }
       >
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex items-start gap-3">
-            {tone === "good" ? (
-              <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-            ) : tone === "bad" ? (
-              <CircleAlert className="mt-0.5 size-5 shrink-0 text-rose-600 dark:text-rose-400" />
-            ) : (
-              <CalendarClock className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
-            )}
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                Return eligibility · {text(resolvedStore.name, resolvedStore.query)}
-              </p>
-              <h2 className="mt-1 text-lg font-bold tracking-tight">
-                {expired || eligible === false
-                  ? "Appears outside the return window"
-                  : eligible === true
-                    ? "Appears eligible for return"
-                    : "Return window assessment"}
-              </h2>
-              {action && <p className="mt-1 text-sm text-foreground/85">{action}</p>}
-              <div className="mt-3 flex flex-wrap items-center gap-2">
-                {eligibility !== undefined && eligibility !== null && <RiskBadge value={String(eligibility)} />}
-                {remedy && <RiskBadge value={remedy} label={`Remedy: ${remedy}`} />}
-                {get(eligibility, "source.confidence") && (
-                  <RiskBadge value={get(eligibility, "source.confidence")} label={`Confidence: ${get(eligibility, "source.confidence")}`} />
-                )}
-              </div>
+        <div className="flex flex-wrap items-start justify-between gap-6">
+          <div>
+            <p className="text-xs text-muted-foreground">Return eligibility · {text(resolvedStore.name, resolvedStore.query)}</p>
+            <h2 className="mt-1.5 text-xl font-medium tracking-tight">
+              {expired || eligible === false
+                ? "Outside the return window"
+                : eligible === true
+                  ? "Appears eligible for return"
+                  : "Return window assessment"}
+            </h2>
+            {action && <p className="mt-1.5 text-sm text-foreground/90">{action}</p>}
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">
+              {eligibility !== undefined && eligibility !== null && <RiskBadge value={String(eligibility)} />}
+              {remedy && <RiskBadge value={remedy} label={`Remedy: ${remedy}`} />}
+              {get(eligibility, "source.confidence") && (
+                <RiskBadge value={get(eligibility, "source.confidence")} label={`Confidence: ${get(eligibility, "source.confidence")}`} />
+              )}
             </div>
           </div>
-          <div className="rounded-xl border border-border/60 bg-background/70 px-4 py-3 text-right">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Last day to act</p>
-            <p className="mt-0.5 font-mono text-xl font-bold">{formatDate(effectiveDeadline) ?? "Not stated"}</p>
-            <p className="text-[11px] text-muted-foreground">
-              {daysLeft !== null
-                ? daysLeft > 0
-                  ? `${daysLeft} days left`
-                  : "No days remaining"
-                : "Days remaining not stated"}
+          <div className="min-w-44 rounded-lg border border-border bg-background/50 px-4 py-3">
+            <p className="text-xs text-muted-foreground">Last day to act</p>
+            <p className="num mt-1 font-mono text-xl font-medium">{formatDate(effectiveDeadline) ?? "Not stated"}</p>
+            <p className="text-xs text-muted-foreground">
+              {daysLeft !== null ? (daysLeft > 0 ? `${daysLeft} days left` : "No days remaining") : "Days left not stated"}
             </p>
           </div>
         </div>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <Card className="border-border/70 bg-white dark:bg-card/60">
-          <CardContent className="space-y-3 p-5">
-            <h3 className="text-sm font-semibold">Deadline & policy details</h3>
-            <div className="grid grid-cols-2 gap-2">
+        <Card>
+          <CardContent className="space-y-4 p-5">
+            <h3 className="text-base font-medium">Deadline and policy details</h3>
+            <div className="grid grid-cols-2 gap-3">
               <Detail label="Return window" value={formatWindow(policy ?? eligibility)} />
-              <Detail label="Window source" value={text(get(deadline, "window_source") ?? get(policy, "window_source"), "Not stated")} />
-              <Detail label="Standard deadline" value={formatDate(get(deadline, "standard_deadline")) ?? "Not stated"} />
-              <Detail label="Price-adjustment deadline" value={formatDate(get(deadline, "price_adjustment_deadline")) ?? "Not stated"} />
-              <Detail label="Restocking fee" value={text(get(get(eligibility, "fees"), "restocking_fee") ?? get(policy, "restocking_fee"), "None stated")} />
-              <Detail label="Return shipping" value={text(get(get(eligibility, "fees"), "return_shipping_fee") ?? get(policy, "return_shipping_fee"), "Not stated")} />
+              <Detail label="Window source" value={text(get(deadline, "window_source") ?? get(policy, "window_source"))} />
+              <Detail label="Standard deadline" value={formatDate(get(deadline, "standard_deadline"))} />
+              <Detail label="Price-adjustment deadline" value={formatDate(get(deadline, "price_adjustment_deadline"))} />
+              <Detail
+                label="Restocking fee"
+                value={text(get(get(eligibility, "fees"), "restocking_fee") ?? get(policy, "restocking_fee"), "None stated")}
+              />
+              <Detail
+                label="Return shipping"
+                value={text(get(get(eligibility, "fees"), "return_shipping_fee") ?? get(policy, "return_shipping_fee"))}
+              />
             </div>
             {str(get(deadline, "season.quote")) && (
-              <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/[0.04] p-3 text-xs leading-relaxed">
-                <span className="font-semibold">Seasonal / holiday rule: </span>
+              <div className="rounded-lg border border-border bg-secondary/40 p-4 text-xs leading-relaxed">
+                <span className="font-medium">Seasonal rule: </span>
                 {str(get(deadline, "season.quote"))}
               </div>
             )}
             {str(get(deadline, "note")) && <p className="text-xs text-muted-foreground">{str(get(deadline, "note"))}</p>}
             {str(get(eligibility, "receipt_rule")) && (
               <p className="text-xs leading-relaxed text-muted-foreground">
-                <span className="font-medium text-foreground">Proof of purchase: </span>
+                <span className="text-foreground">Proof of purchase: </span>
                 {str(get(eligibility, "receipt_rule"))}
               </p>
             )}
             {str(get(eligibility, "opened_condition")) && (
               <p className="text-xs leading-relaxed text-muted-foreground">
-                <span className="font-medium text-foreground">Opened items: </span>
+                <span className="text-foreground">Opened items: </span>
                 {str(get(eligibility, "opened_condition"))}
               </p>
             )}
             {asArray(policy?.exclusions).length > 0 && (
-              <details className="rounded-lg border border-border/60 bg-muted/20 px-3 py-2 text-xs">
+              <details className="rounded-lg border border-border bg-background/50 px-4 py-3 text-xs">
                 <summary className="flex cursor-pointer items-center gap-1 font-medium">
-                  <ChevronDown className="size-3.5" />
+                  <ChevronDown className="size-3.5" strokeWidth={1.5} />
                   {asArray(policy?.exclusions).length} policy exclusions
                 </summary>
                 <ul className="mt-2 list-disc space-y-1 pl-4 text-muted-foreground">
@@ -524,24 +504,30 @@ function ReturnsResult({ response }: { response: ReturnsResponse }) {
                 </ul>
               </details>
             )}
-            <Provenance payload={policy ?? deadline} confidence={get(eligibility, "source.confidence") ?? get(deadline, "confidence")} />
+            <Provenance
+              payload={policy ?? deadline}
+              confidence={get(eligibility, "source.confidence") ?? get(deadline, "confidence")}
+            />
           </CardContent>
         </Card>
 
         <div className="space-y-4">
           {priceAdjustment && (
-            <Card className="border-border/70 bg-white dark:bg-card/60">
-              <CardContent className="space-y-2.5 p-5">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-sm font-semibold">Price-drop protection</h3>
-                  <RiskBadge value={priceAdjustment.adjusts === true ? "adjust" : "return"} label={priceAdjustment.adjusts === true ? "Refunds difference" : "Return only"} />
+            <Card>
+              <CardContent className="space-y-3 p-5">
+                <div className="flex items-baseline justify-between gap-2">
+                  <h3 className="text-base font-medium">Price-drop protection</h3>
+                  <RiskBadge
+                    value={priceAdjustment.adjusts === true ? "adjust" : "return"}
+                    label={priceAdjustment.adjusts === true ? "Refunds difference" : "Return only"}
+                  />
                 </div>
                 {str(priceAdjustment.matching_rules) && (
                   <p className="text-xs leading-relaxed text-muted-foreground">{str(priceAdjustment.matching_rules)}</p>
                 )}
                 {asArray(priceAdjustment.exclusions).length > 0 && (
                   <p className="text-xs text-muted-foreground">
-                    <span className="font-medium text-foreground">Excludes: </span>
+                    <span className="text-foreground">Excludes: </span>
                     {asArray(priceAdjustment.exclusions)
                       .map((item) => text(get(item, "name")))
                       .join("; ")}
@@ -553,12 +539,11 @@ function ReturnsResult({ response }: { response: ReturnsResponse }) {
           )}
 
           {statutoryRights && (
-            <Card className="border-border/70 bg-white dark:bg-card/60">
-              <CardContent className="space-y-2.5 p-5">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-sm font-semibold">Statutory rights · {text(statutoryRights.name, text(statutoryRights.country))}</h3>
-                  <RiskBadge value="statutory" />
-                </div>
+            <Card>
+              <CardContent className="space-y-3 p-5">
+                <h3 className="text-base font-medium">
+                  Statutory rights · {text(statutoryRights.name, text(statutoryRights.country))}
+                </h3>
                 {str(statutoryRights.statutory_rights) && (
                   <p className="text-xs leading-relaxed text-muted-foreground">{str(statutoryRights.statutory_rights)}</p>
                 )}
@@ -582,58 +567,56 @@ function ReturnPlanCard({ plan, amount, currency }: { plan: JsonObject; amount: 
   const evidence = asArray(plan.evidence);
 
   return (
-    <Card className="border-border/70 bg-white dark:bg-card/60">
-      <CardContent className="space-y-3 p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+    <Card>
+      <CardContent className="space-y-4 p-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-              Prepared return steps
-            </p>
-            <h3 className="mt-0.5 flex items-center gap-2 text-base font-semibold">
-              <FileText className="size-4 text-emerald-600 dark:text-emerald-400" />
+            <p className="text-xs text-muted-foreground">Prepared return steps</p>
+            <h3 className="mt-1 flex items-center gap-2 text-base font-medium">
+              <FileText className="size-4 text-muted-foreground" strokeWidth={1.5} />
               {text(plan.status, "Ready")} · {text(plan.route, "return")}
             </h3>
           </div>
-          {amount !== null && <span className="font-mono text-lg font-bold">{formatMoney(amount, currency)}</span>}
+          {amount !== null && <span className="num font-mono text-lg font-medium">{formatMoney(amount, currency)}</span>}
         </div>
         {str(fileWith?.how) && <p className="text-xs leading-relaxed">{str(fileWith?.how)}</p>}
         {channels && (
-          <div className="flex flex-wrap gap-2 text-[11px]">
+          <div className="flex flex-wrap gap-2 text-xs">
             {str(channels.online) && (
               <a
                 href={str(channels.online)!}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-md border border-border px-2 py-1 font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+                className="inline-flex items-center gap-1 rounded-lg border border-border px-3 py-1.5 text-foreground/80 underline decoration-border underline-offset-4 hover:text-foreground"
               >
-                Return portal <ExternalLink className="size-3" />
+                Return portal <ExternalLink className="size-3" strokeWidth={1.5} />
               </a>
             )}
-            {str(channels.phone) && <span className="rounded-md border border-border px-2 py-1">Phone: {str(channels.phone)}</span>}
-            {str(channels.in_store) && <span className="rounded-md border border-border px-2 py-1">{str(channels.in_store)}</span>}
+            {str(channels.phone) && <span className="rounded-lg border border-border px-3 py-1.5">Phone: {str(channels.phone)}</span>}
+            {str(channels.in_store) && <span className="rounded-lg border border-border px-3 py-1.5">{str(channels.in_store)}</span>}
           </div>
         )}
         {message && (
-          <div className="rounded-lg border border-border/60 bg-muted/20 p-3">
-            <p className="text-[11px] font-semibold">{text(message.subject, "Message")}</p>
-            <pre className="mt-1.5 whitespace-pre-wrap font-sans text-xs leading-relaxed text-muted-foreground">
+          <div className="rounded-lg border border-border bg-background/50 p-4">
+            <p className="text-xs font-medium">{text(message.subject, "Message")}</p>
+            <pre className="mt-2 whitespace-pre-wrap font-sans text-xs leading-relaxed text-muted-foreground">
               {text(message.body)}
             </pre>
           </div>
         )}
         {evidence.length > 0 && (
           <p className="text-xs text-muted-foreground">
-            <span className="font-medium text-foreground">Evidence to keep: </span>
+            <span className="text-foreground">Evidence to keep: </span>
             {evidence.map((item) => text(item)).join("; ")}
           </p>
         )}
         {str(get(costs, "estimated_cost.note")) && (
           <p className="text-xs text-muted-foreground">
-            <span className="font-medium text-foreground">Estimated return cost: </span>
+            <span className="text-foreground">Estimated return cost: </span>
             {formatMoney(get(costs, "estimated_cost.min"), currency)} – {formatMoney(get(costs, "estimated_cost.max"), currency)} ({str(get(costs, "estimated_cost.note"))})
           </p>
         )}
-        {str(plan.submission) && <p className="border-t border-border/60 pt-2.5 text-[11px] text-muted-foreground">{str(plan.submission)}</p>}
+        {str(plan.submission) && <p className="border-t border-border pt-3 text-xs text-muted-foreground">{str(plan.submission)}</p>}
       </CardContent>
     </Card>
   );
@@ -647,11 +630,11 @@ function formatWindow(source: JsonObject | null): string {
   return text(source.window_days);
 }
 
-function Detail({ label, value }: { label: string; value: string }) {
+function Detail({ label, value }: { label: string; value: string | null }) {
   return (
-    <div className="rounded-lg border border-border/60 bg-muted/20 px-2.5 py-2">
-      <p className="text-[10px] uppercase tracking-wider text-muted-foreground">{label}</p>
-      <p className="mt-0.5 text-xs font-medium leading-snug">{value}</p>
+    <div className="rounded-lg border border-border bg-background/50 px-3 py-2 text-sm">
+      <p className="text-xs text-muted-foreground">{label}</p>
+      <p className="num mt-0.5 font-medium">{value ?? "Not stated"}</p>
     </div>
   );
 }
