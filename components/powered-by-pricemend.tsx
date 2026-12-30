@@ -35,7 +35,7 @@ export function PoweredByPricemend({
       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <span className="text-sm font-medium">Powered by Pricemend</span>
-          <span className="num font-mono text-xs text-muted-foreground">
+          <span className="num text-xs text-muted-foreground">
             {activity.length} {activity.length === 1 ? "check" : "checks"} · {formatDuration(totalMs)}
             {failed > 0 ? ` · ${failed} failed` : ""}
             {generatedAt ? ` · ${new Date(generatedAt).toLocaleTimeString()}` : ""}
@@ -59,13 +59,13 @@ export function PoweredByPricemend({
             <li key={`${entry.tool}-${index}`}>
               <details className="group/call">
                 <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1 py-2.5 text-xs">
-                  <span className="font-mono text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="num text-muted-foreground">{index + 1}</span>
                   <span
                     className={`size-1.5 rounded-full ${entry.ok ? "bg-[var(--signal)]" : "bg-[var(--negative)]"}`}
                   />
-                  <code className="font-mono text-foreground">{entry.tool}</code>
+                  <span className="font-medium text-foreground">{entry.tool}</span>
                   <span className="text-muted-foreground">{summarizeArgs(entry.tool, entry.args)}</span>
-                  <span className="num ml-auto font-mono text-muted-foreground">
+                  <span className="num ml-auto text-muted-foreground">
                     {formatDuration(entry.durationMs)}
                   </span>
                 </summary>

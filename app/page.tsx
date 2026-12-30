@@ -134,7 +134,7 @@ export default function OverviewPage() {
                   <span className={`text-sm ${row.recommended ? "font-medium" : ""}`}>{row.retailer}</span>
                   {row.recommended && <span className="text-xs text-[var(--signal)]">Recommended</span>}
                   <span aria-hidden className="mx-2 mb-1 flex-1 border-b border-dotted border-foreground/30" />
-                  <span className="num font-mono text-sm font-medium">{row.cost}</span>
+                  <span className="num text-sm font-medium">{row.cost}</span>
                 </div>
                 <p className="mt-1 text-xs text-muted-foreground">{row.note}</p>
               </div>
@@ -158,7 +158,7 @@ export default function OverviewPage() {
               href={feature.href}
               className="group flex flex-col rounded-xl border border-border bg-card p-5 transition-colors duration-150 hover:bg-secondary/50"
             >
-              <span className="font-mono text-xs text-muted-foreground">{feature.number}</span>
+              <span className="text-xs text-muted-foreground">{feature.number}</span>
               <h3 className="mt-4 text-base font-medium">{feature.title}</h3>
               <p className="mt-1 text-sm text-foreground">{feature.tagline}</p>
               <p className="mt-3 flex-1 text-xs leading-relaxed text-muted-foreground">{feature.description}</p>
@@ -169,15 +169,15 @@ export default function OverviewPage() {
 
       <section className="flex flex-wrap items-center gap-x-10 gap-y-4 border-t border-border pt-6 text-xs text-muted-foreground">
         <div className="flex items-baseline gap-2">
-          <span className="num font-mono text-base text-foreground">{tools}</span>
+          <span className="num text-base font-medium text-foreground">{tools}</span>
           <span>MCP tools discovered</span>
         </div>
         <div className="flex items-baseline gap-2">
-          <span className="num font-mono text-base text-foreground">{retailers}</span>
+          <span className="num text-base font-medium text-foreground">{retailers}</span>
           <span>retailers</span>
         </div>
         <div className="flex items-baseline gap-2">
-          <span className="num font-mono text-base text-foreground">{countries}</span>
+          <span className="num text-base font-medium text-foreground">{countries}</span>
           <span>countries</span>
         </div>
         <p className="ml-auto max-w-sm leading-relaxed">

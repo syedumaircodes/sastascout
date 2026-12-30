@@ -114,7 +114,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           })}
           <div className="flex h-9 items-center rounded-lg px-3 text-sm text-muted-foreground/60">
             Recall monitoring
-            <span className="ml-auto font-mono text-xs">Later</span>
+            <span className="ml-auto text-xs">Later</span>
           </div>
         </nav>
 

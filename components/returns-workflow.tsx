@@ -234,7 +234,7 @@ export function ReturnsWorkflow() {
                         className="flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-left text-xs transition-colors duration-150 hover:bg-secondary"
                       >
                         <span className="font-medium">{store.name}</span>
-                        <span className="font-mono text-muted-foreground">{store.country ?? ""} · {store.id}</span>
+                        <span className="text-muted-foreground">{store.country ?? ""} · {store.id}</span>
                       </button>
                     ))}
                   </div>
@@ -430,7 +430,7 @@ function ReturnsResult({ response }: { response: ReturnsResponse }) {
           </div>
           <div className="min-w-44 rounded-lg border border-border bg-background/50 px-4 py-3">
             <p className="text-xs text-muted-foreground">Last day to act</p>
-            <p className="num mt-1 font-mono text-xl font-medium">{formatDate(effectiveDeadline) ?? "Not stated"}</p>
+            <p className="num mt-1 text-xl font-medium">{formatDate(effectiveDeadline) ?? "Not stated"}</p>
             <p className="text-xs text-muted-foreground">
               {daysLeft !== null ? (daysLeft > 0 ? `${daysLeft} days left` : "No days remaining") : "Days left not stated"}
             </p>
@@ -557,7 +557,7 @@ function ReturnPlanCard({ plan, amount, currency }: { plan: JsonObject; amount: 
           <h3 className="text-base font-medium">
             Prepared return steps · {text(plan.status, "Ready")} · {text(plan.route, "return")}
           </h3>
-          {amount !== null && <span className="num font-mono text-lg font-medium">{formatMoney(amount, currency)}</span>}
+          {amount !== null && <span className="num text-lg font-medium">{formatMoney(amount, currency)}</span>}
         </div>
         {str(fileWith?.how) && <p className="text-xs leading-relaxed">{str(fileWith?.how)}</p>}
         {channels && (

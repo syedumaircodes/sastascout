@@ -371,7 +371,7 @@ function CompareResult({ response }: { response: CompareResponse }) {
               <div key={`${id}-${index}`} className={isRecommended ? "bg-secondary/40 p-5" : "p-5"}>
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="flex items-start gap-3">
-                    <span className="num font-mono text-xs text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>
+                    <span className="num text-xs text-muted-foreground">{index + 1}</span>
                     <div>
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                         <h3 className="text-base font-medium">{text(offer.name, id || "Unknown retailer")}</h3>
@@ -383,7 +383,7 @@ function CompareResult({ response }: { response: CompareResponse }) {
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="num font-mono text-lg font-medium">
+                    <p className="num text-lg font-medium">
                       {formatMoney(expected, currencyCode) ?? "Not priced"}
                     </p>
                     <p className="text-xs text-muted-foreground">
@@ -512,7 +512,7 @@ function CompareResult({ response }: { response: CompareResponse }) {
         <Card>
           <CardContent className="space-y-3 p-5">
             <div className="flex flex-wrap items-baseline gap-3">
-              {str(recommendedScore.grade) && <span className="num font-mono text-lg font-medium">{str(recommendedScore.grade)}</span>}
+              {str(recommendedScore.grade) && <span className="num text-lg font-medium">{str(recommendedScore.grade)}</span>}
               <span className="text-sm text-foreground/90">{str(recommendedScore.summary)}</span>
             </div>
             <Provenance payload={recommendedScore} />
@@ -539,7 +539,7 @@ function Metric({ label, value }: { label: string; value: string | null }) {
   return (
     <div className="rounded-lg border border-border bg-background/50 px-3 py-2">
       <p className="text-xs text-muted-foreground">{label}</p>
-      <p className="num mt-1 font-mono text-sm font-medium">{value ?? "Not stated"}</p>
+      <p className="num mt-1 text-sm font-medium">{value ?? "Not stated"}</p>
     </div>
   );
 }

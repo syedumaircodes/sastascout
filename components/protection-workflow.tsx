@@ -433,7 +433,7 @@ function ProtectionResult({ response }: { response: ProtectionResponse }) {
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="num font-mono text-lg font-medium">
+                    <p className="num text-lg font-medium">
                       {formatMoney(item.effective_price_with_return_risk, currency) ?? "—"}
                     </p>
                     <p className="text-xs text-muted-foreground">Effective price with return risk</p>
@@ -630,7 +630,7 @@ function Stat({ label, value }: { label: string; value: string | null }) {
   return (
     <div>
       <p className="text-xs text-muted-foreground">{label}</p>
-      <p className="num mt-1 font-mono text-base font-medium">{value ?? "—"}</p>
+      <p className="num mt-1 text-base font-medium">{value ?? "—"}</p>
     </div>
   );
 }
@@ -639,7 +639,7 @@ function Metric({ label, value }: { label: string; value: string | null }) {
   return (
     <div className="rounded-lg border border-border bg-background/50 px-3 py-2">
       <p className="text-xs text-muted-foreground">{label}</p>
-      <p className="num mt-1 font-mono text-sm font-medium">{value ?? "Not stated"}</p>
+      <p className="num mt-1 text-sm font-medium">{value ?? "Not stated"}</p>
     </div>
   );
 }
