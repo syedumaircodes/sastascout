@@ -1,4 +1,4 @@
-# SastaScout — SastaCart
+# SastaScout
 
 **Shop smarter. Spend wiser.**
 

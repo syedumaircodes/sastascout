@@ -86,8 +86,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <ReceiptText className="size-4" strokeWidth={1.5} />
             </span>
             <div className="leading-tight">
-              <p className="text-base font-medium tracking-tight">SastaCart</p>
-              <p className="text-xs text-muted-foreground">SastaScout</p>
+              <p className="text-base font-medium tracking-tight">SastaScout</p>
+              <p className="text-xs text-muted-foreground">Shop smarter. Spend wiser.</p>
             </div>
           </Link>
           <div className="mt-6">
@@ -140,7 +140,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <span className="flex size-8 items-center justify-center rounded-lg bg-secondary text-foreground">
                 <ReceiptText className="size-4" strokeWidth={1.5} />
               </span>
-              <span className="text-base font-medium tracking-tight">SastaCart</span>
+              <span className="text-base font-medium tracking-tight">SastaScout</span>
             </Link>
             <StatusIndicator status={status} loading={loading} />
           </div>
