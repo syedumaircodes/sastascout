@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChevronDown, CircleAlert, Clock3 } from "lucide-react";
+import { ChevronDown, CircleAlert } from "lucide-react";
 
 import type { McpActivity } from "@/lib/pricemend/types";
 import { formatDuration } from "@/lib/pricemend/values";
@@ -60,15 +60,12 @@ export function PoweredByPricemend({
               <details className="group/call">
                 <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1 py-2.5 text-xs">
                   <span className="font-mono text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>
-                  {entry.ok ? (
-                    <Check className="size-3.5 text-[var(--signal)]" strokeWidth={1.5} />
-                  ) : (
-                    <CircleAlert className="size-3.5 text-[var(--negative)]" strokeWidth={1.5} />
-                  )}
+                  <span
+                    className={`size-1.5 rounded-full ${entry.ok ? "bg-[var(--signal)]" : "bg-[var(--negative)]"}`}
+                  />
                   <code className="font-mono text-foreground">{entry.tool}</code>
                   <span className="text-muted-foreground">{summarizeArgs(entry.tool, entry.args)}</span>
-                  <span className="num ml-auto inline-flex items-center gap-1 font-mono text-muted-foreground">
-                    <Clock3 className="size-3" strokeWidth={1.5} />
+                  <span className="num ml-auto font-mono text-muted-foreground">
                     {formatDuration(entry.durationMs)}
                   </span>
                 </summary>

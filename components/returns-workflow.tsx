@@ -1,14 +1,6 @@
 "use client";
 
-import {
-  ChevronDown,
-  CircleAlert,
-  ExternalLink,
-  FileText,
-  Loader2,
-  RotateCcw,
-  Search,
-} from "lucide-react";
+import { ChevronDown, ExternalLink, Loader2 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
@@ -190,8 +182,7 @@ export function ReturnsWorkflow() {
   return (
     <div className="space-y-8">
       <div>
-        <p className="text-xs text-muted-foreground">03 · Return intelligence</p>
-        <h1 className="mt-2 text-[30px] font-medium tracking-tight">Know your return window</h1>
+        <h1 className="text-[30px] font-medium tracking-tight">Know your return window</h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
           Pricemend coordinates retailer lookup, policy, eligibility, deadline and statutory-rights checks to tell you
           whether a purchase still qualifies and what it will cost.
@@ -221,18 +212,14 @@ export function ReturnsWorkflow() {
                 <Label htmlFor="return-retailer" className="mb-1.5 block">
                   Retailer
                 </Label>
-                <div className="relative">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" strokeWidth={1.5} />
-                  <Input
-                    id="return-retailer"
-                    value={form.retailer}
-                    onChange={(event) => set("retailer", event.target.value)}
-                    placeholder="Search 1,000+ retailers"
-                    className="pl-9"
-                    autoComplete="off"
-                    required
-                  />
-                </div>
+                <Input
+                  id="return-retailer"
+                  value={form.retailer}
+                  onChange={(event) => set("retailer", event.target.value)}
+                  placeholder="Search 1,000+ retailers"
+                  autoComplete="off"
+                  required
+                />
                 {loadingStores && <p className="mt-1 text-xs text-muted-foreground">Looking up retailers</p>}
                 {showSuggestions && (
                   <div className="absolute z-20 mt-1 w-full rounded-lg border border-border bg-popover p-1 shadow-sm">
@@ -334,7 +321,7 @@ export function ReturnsWorkflow() {
             <div className="flex items-center justify-between gap-3 border-t border-border pt-4">
               <p className="text-xs text-muted-foreground">Orchestrates up to 7 live Pricemend checks</p>
               <Button type="submit" disabled={loading}>
-                {loading ? <Loader2 className="mr-2 size-4 animate-spin" /> : <RotateCcw className="mr-2 size-4" strokeWidth={1.5} />}
+                {loading && <Loader2 className="mr-2 size-4 animate-spin" />}
                 {loading ? "Checking" : "Check return options"}
               </Button>
             </div>
@@ -391,15 +378,12 @@ function ReturnsResult({ response }: { response: ReturnsResponse }) {
       <div className="space-y-4">
         <WarningList warnings={response.warnings} />
         <Card>
-          <CardContent className="flex items-start gap-3 p-5">
-            <CircleAlert className="mt-0.5 size-4 shrink-0 text-[var(--caution)]" strokeWidth={1.5} />
-            <div>
-              <h2 className="text-base font-medium">Unsupported retailer</h2>
-              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                Pricemend did not find a matching retailer for “{resolvedStore.query}”. Pick one of the supported stores
-                from the search suggestions above to get a policy-backed answer.
-              </p>
-            </div>
+          <CardContent className="p-5">
+            <h2 className="text-base font-medium">Unsupported retailer</h2>
+            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+              Pricemend did not find a matching retailer for “{resolvedStore.query}”. Pick one of the supported stores
+              from the search suggestions above to get a policy-backed answer.
+            </p>
           </CardContent>
         </Card>
       </div>
@@ -427,13 +411,13 @@ function ReturnsResult({ response }: { response: ReturnsResponse }) {
       >
         <div className="flex flex-wrap items-start justify-between gap-6">
           <div>
-            <p className="text-xs text-muted-foreground">Return eligibility · {text(resolvedStore.name, resolvedStore.query)}</p>
-            <h2 className="mt-1.5 text-xl font-medium tracking-tight">
+            <h2 className="text-xl font-medium tracking-tight">
+              {text(resolvedStore.name, resolvedStore.query)} ·{" "}
               {expired || eligible === false
-                ? "Outside the return window"
+                ? "outside the return window"
                 : eligible === true
-                  ? "Appears eligible for return"
-                  : "Return window assessment"}
+                  ? "appears eligible for return"
+                  : "return window assessment"}
             </h2>
             {action && <p className="mt-1.5 text-sm text-foreground/90">{action}</p>}
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -570,13 +554,9 @@ function ReturnPlanCard({ plan, amount, currency }: { plan: JsonObject; amount: 
     <Card>
       <CardContent className="space-y-4 p-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <div>
-            <p className="text-xs text-muted-foreground">Prepared return steps</p>
-            <h3 className="mt-1 flex items-center gap-2 text-base font-medium">
-              <FileText className="size-4 text-muted-foreground" strokeWidth={1.5} />
-              {text(plan.status, "Ready")} · {text(plan.route, "return")}
-            </h3>
-          </div>
+          <h3 className="text-base font-medium">
+            Prepared return steps · {text(plan.status, "Ready")} · {text(plan.route, "return")}
+          </h3>
           {amount !== null && <span className="num font-mono text-lg font-medium">{formatMoney(amount, currency)}</span>}
         </div>
         {str(fileWith?.how) && <p className="text-xs leading-relaxed">{str(fileWith?.how)}</p>}

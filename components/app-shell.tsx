@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  ArrowLeftRight,
-  Bell,
-  LayoutDashboard,
-  ReceiptText,
-  RotateCcw,
-  ShieldAlert,
-} from "lucide-react";
+import { ReceiptText } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -16,10 +9,10 @@ import type { PricemendStatus } from "@/lib/pricemend/types";
 import { cn } from "@/lib/utils";
 
 const NAV = [
-  { href: "/", label: "Overview", icon: LayoutDashboard },
-  { href: "/compare", label: "Compare offers", icon: ArrowLeftRight },
-  { href: "/protection", label: "Purchase protection", icon: ShieldAlert },
-  { href: "/returns", label: "Return intelligence", icon: RotateCcw },
+  { href: "/", label: "Overview" },
+  { href: "/compare", label: "Compare offers" },
+  { href: "/protection", label: "Purchase protection" },
+  { href: "/returns", label: "Return intelligence" },
 ];
 
 function StatusIndicator({ status, loading }: { status: PricemendStatus | null; loading: boolean }) {
@@ -101,29 +94,25 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
 
-        <nav className="flex-1 space-y-1 px-4" aria-label="Main navigation">
-          <p className="px-2 pb-2 pt-4 text-xs text-muted-foreground">Workspace</p>
+        <nav className="flex-1 space-y-1 px-4 pt-6" aria-label="Main navigation">
           {NAV.map((item) => {
             const active = pathname === item.href;
-            const Icon = item.icon;
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "flex h-9 items-center gap-2.5 rounded-lg px-2 text-sm transition-colors duration-150",
+                  "flex h-9 items-center rounded-lg px-3 text-sm transition-colors duration-150",
                   active
                     ? "bg-secondary text-foreground ring-1 ring-border"
                     : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground",
                 )}
               >
-                <Icon className="size-4 text-current" strokeWidth={1.5} />
                 {item.label}
               </Link>
             );
           })}
-          <div className="flex h-9 items-center gap-2.5 rounded-lg px-2 text-sm text-muted-foreground/60">
-            <Bell className="size-4" strokeWidth={1.5} />
+          <div className="flex h-9 items-center rounded-lg px-3 text-sm text-muted-foreground/60">
             Recall monitoring
             <span className="ml-auto font-mono text-xs">Later</span>
           </div>
@@ -161,19 +150,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <nav className="flex gap-1 overflow-x-auto px-3 pb-2" aria-label="Main navigation">
             {NAV.map((item) => {
               const active = pathname === item.href;
-              const Icon = item.icon;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "inline-flex shrink-0 items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors duration-150",
+                    "inline-flex shrink-0 items-center rounded-lg px-2.5 py-1.5 text-xs transition-colors duration-150",
                     active
                       ? "bg-secondary text-foreground"
                       : "text-muted-foreground",
                   )}
                 >
-                  <Icon className="size-3.5" strokeWidth={1.5} />
                   {item.label}
                 </Link>
               );

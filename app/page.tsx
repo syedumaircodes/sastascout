@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -79,8 +79,7 @@ export default function OverviewPage() {
     <div className="space-y-12">
       <section className="grid items-center gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
         <div>
-          <p className="text-xs text-muted-foreground">SastaScout · Shop smarter. Spend wiser.</p>
-          <h1 className="mt-4 text-[40px] font-medium leading-[1.08] tracking-[-0.02em] sm:text-[48px]">
+          <h1 className="text-[40px] font-medium leading-[1.08] tracking-[-0.02em] sm:text-[48px]">
             Shopping, without the guesswork.
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
@@ -95,9 +94,7 @@ export default function OverviewPage() {
               aria-label="Product URL or retailer"
               className="h-11 flex-1"
             />
-            <Button type="submit" size="lg">
-              Start check <ArrowRight className="size-4" />
-            </Button>
+            <Button type="submit" size="lg">Start check</Button>
           </form>
 
           <p className="mt-4 text-xs text-muted-foreground">
@@ -152,10 +149,7 @@ export default function OverviewPage() {
       </section>
 
       <section className="space-y-4">
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 className="text-xl font-medium tracking-tight">What would you like to check?</h2>
-          <span className="hidden text-xs text-muted-foreground sm:inline">Live Pricemend checks</span>
-        </div>
+        <h2 className="text-xl font-medium tracking-tight">What would you like to check?</h2>
 
         <div className="grid gap-4 md:grid-cols-3">
           {FEATURES.map((feature) => (
@@ -164,10 +158,7 @@ export default function OverviewPage() {
               href={feature.href}
               className="group flex flex-col rounded-xl border border-border bg-card p-5 transition-colors duration-150 hover:bg-secondary/50"
             >
-              <div className="flex items-center justify-between text-xs text-muted-foreground">
-                <span className="font-mono">{feature.number}</span>
-                <ArrowUpRight className="size-4 transition-colors duration-150 group-hover:text-foreground" strokeWidth={1.5} />
-              </div>
+              <span className="font-mono text-xs text-muted-foreground">{feature.number}</span>
               <h3 className="mt-4 text-base font-medium">{feature.title}</h3>
               <p className="mt-1 text-sm text-foreground">{feature.tagline}</p>
               <p className="mt-3 flex-1 text-xs leading-relaxed text-muted-foreground">{feature.description}</p>

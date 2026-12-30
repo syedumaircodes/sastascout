@@ -1,14 +1,6 @@
 "use client";
 
-import {
-  ArrowLeftRight,
-  ArrowRight,
-  ChevronDown,
-  ExternalLink,
-  Loader2,
-  Plus,
-  Trash2,
-} from "lucide-react";
+import { ArrowRight, ChevronDown, ExternalLink, Loader2 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useState } from "react";
 
@@ -149,8 +141,7 @@ export function CompareWorkflow() {
   return (
     <div className="space-y-8">
       <div>
-        <p className="text-xs text-muted-foreground">01 · Compare offers</p>
-        <h1 className="mt-2 text-[30px] font-medium tracking-tight">Find the better deal</h1>
+        <h1 className="text-[30px] font-medium tracking-tight">Find the better deal</h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
           Enter two or more offers. Pricemend works out the true landed cost, including shipping and the cost of
           returning, so a lower sticker price cannot hide a worse deal.
@@ -223,13 +214,13 @@ export function CompareWorkflow() {
                     <Button
                       type="button"
                       variant="ghost"
-                      size="icon-sm"
+                      size="sm"
                       onClick={() => setRows((current) => current.filter((item) => item.id !== row.id))}
                       disabled={rows.length <= 2}
                       aria-label={`Remove offer ${index + 1}`}
                       className="text-muted-foreground hover:text-foreground"
                     >
-                      <Trash2 className="size-4" strokeWidth={1.5} />
+                      Remove
                     </Button>
                   </div>
                 </div>
@@ -270,7 +261,7 @@ export function CompareWorkflow() {
             <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4">
               <div className="flex flex-wrap items-center gap-4">
                 <Button type="button" variant="outline" size="sm" onClick={addRow} disabled={rows.length >= 10}>
-                  <Plus className="mr-1.5 size-3.5" strokeWidth={1.5} /> Add offer
+                  Add offer
                 </Button>
                 <button
                   type="button"
@@ -302,7 +293,7 @@ export function CompareWorkflow() {
             <div className="flex items-center justify-between gap-3 border-t border-border pt-4">
               <p className="text-xs text-muted-foreground">Compare 2–10 offers using Pricemend&apos;s live policy corpus</p>
               <Button type="submit" disabled={loading}>
-                {loading ? <Loader2 className="mr-2 size-4 animate-spin" /> : <ArrowLeftRight className="mr-2 size-4" strokeWidth={1.5} />}
+                {loading && <Loader2 className="mr-2 size-4 animate-spin" />}
                 {loading ? "Comparing" : "Compare offers"}
               </Button>
             </div>
@@ -347,8 +338,7 @@ function CompareResult({ response }: { response: CompareResponse }) {
     <div className="space-y-6">
       {verdict && (
         <div className="rounded-xl border border-border border-l-2 border-l-[var(--signal)] bg-card p-5">
-          <p className="text-xs text-muted-foreground">Recommendation</p>
-          <p className="mt-1.5 text-lg font-medium tracking-tight">{verdict}</p>
+          <p className="text-lg font-medium tracking-tight">{verdict}</p>
           <p className="mt-2 text-xs text-muted-foreground">
             Expected cost = price + shipping + return probability × return cost ·{" "}
             <span className="num">{num(get(comparison, "return_probability")) ?? 0.15}</span> chance of return
@@ -466,10 +456,9 @@ function CompareResult({ response }: { response: CompareResponse }) {
         <Card>
           <CardContent className="space-y-4 p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <div>
-                <p className="text-xs text-muted-foreground">Return-related considerations</p>
-                <h2 className="mt-1 text-base font-medium">{text(recommendedPolicy.name, recommendedId ?? "")}</h2>
-              </div>
+              <h2 className="text-base font-medium">
+                Return terms · {text(recommendedPolicy.name, recommendedId ?? "")}
+              </h2>
               <ConfidenceLine policy={recommendedPolicy} />
             </div>
             {str(recommendedPolicy.summary) && (
@@ -522,7 +511,6 @@ function CompareResult({ response }: { response: CompareResponse }) {
       {recommendedScore && str(recommendedScore.summary) && (
         <Card>
           <CardContent className="space-y-3 p-5">
-            <p className="text-xs text-muted-foreground">Retailer return-risk grade</p>
             <div className="flex flex-wrap items-baseline gap-3">
               {str(recommendedScore.grade) && <span className="num font-mono text-lg font-medium">{str(recommendedScore.grade)}</span>}
               <span className="text-sm text-foreground/90">{str(recommendedScore.summary)}</span>

@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  ChevronDown,
-  ExternalLink,
-  Link2,
-  Loader2,
-} from "lucide-react";
+import { ChevronDown, ExternalLink, Loader2 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useState } from "react";
 
@@ -162,8 +157,7 @@ export function ProtectionWorkflow() {
   return (
     <div className="space-y-8">
       <div>
-        <p className="text-xs text-muted-foreground">02 · Purchase protection</p>
-        <h1 className="mt-2 text-[30px] font-medium tracking-tight">Understand the risks</h1>
+        <h1 className="text-[30px] font-medium tracking-tight">Understand the risks</h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
           Screen a product or checkout URL for hidden return restrictions, fees and non-returnable conditions before you
           commit to buying.
@@ -190,9 +184,7 @@ export function ProtectionWorkflow() {
           <form onSubmit={submit} className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
-                <Label htmlFor="product-url" className="mb-1.5 flex items-center gap-2">
-                  <Link2 className="size-4 text-muted-foreground" strokeWidth={1.5} /> Product or checkout URL
-                </Label>
+                <Label htmlFor="product-url" className="mb-1.5 block">Product or checkout URL</Label>
                 <Input
                   id="product-url"
                   type="url"
@@ -392,8 +384,7 @@ function ProtectionResult({ response }: { response: ProtectionResponse }) {
       >
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
-            <p className="text-xs text-muted-foreground">Purchase assessment</p>
-            <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <h2 className="text-lg font-medium tracking-tight">
                 {recallRecalled ? "Active recall found — do not buy" : verdict === "safe_to_buy" ? "Safe to buy" : verdict === "high_return_risk" ? "High return risk" : "Caution before checkout"}
               </h2>
@@ -537,10 +528,9 @@ function ProtectionResult({ response }: { response: ProtectionResponse }) {
         <Card>
           <CardContent className="space-y-4 p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <div>
-                <p className="text-xs text-muted-foreground">Relevant retailer restrictions</p>
-                <h2 className="mt-1 text-base font-medium">{text(retailerPolicy.name, response.result.retailerId ?? "")}</h2>
-              </div>
+              <h2 className="text-base font-medium">
+                Retailer restrictions · {text(retailerPolicy.name, response.result.retailerId ?? "")}
+              </h2>
               {retailerPolicy.confidence && (
                 <RiskBadge value={String(retailerPolicy.confidence)} label={`Confidence: ${retailerPolicy.confidence}`} />
               )}
