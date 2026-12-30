@@ -13,6 +13,7 @@ const NAV = [
   { href: "/compare", label: "Compare offers" },
   { href: "/protection", label: "Purchase protection" },
   { href: "/returns", label: "Return intelligence" },
+  { href: "/recalls", label: "Recall monitoring" },
 ];
 
 function StatusIndicator({ status, loading }: { status: PricemendStatus | null; loading: boolean }) {
@@ -112,10 +113,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </Link>
             );
           })}
-          <div className="flex h-9 items-center rounded-lg px-3 text-sm text-muted-foreground/60">
-            Recall monitoring
-            <span className="ml-auto text-xs">Later</span>
-          </div>
         </nav>
 
         <div className="border-t border-border px-6 py-5 text-xs text-muted-foreground">

@@ -6,15 +6,16 @@ Your personal shopping intelligence assistant. Compare offers by their true land
 a purchase for hidden return risks, and know your return window before or after checkout.
 Powered by the live [Pricemend MCP server](https://pricemend.com/mcp).
 
-## Three workflows
+## Four workflows
 
 | Workflow | Route | Live MCP tools orchestrated |
 | --- | --- | --- |
 | **Compare offers** | `/compare` | `find_store` → `compare_offers` → `store_policy`, `merchant_score` |
 | **Purchase protection** | `/protection` | `find_store` → `checkout_guardrail` → `store_policy`, optional `check_recall` |
 | **Return intelligence** | `/returns` | `find_store` → `store_policy`, `return_deadline`, `eligibility`, `price_adjustment_rules`, `statutory_rights`, `start_return` |
+| **Recall monitoring** | `/recalls` | `find_store` → `check_recall` (single item or batch of up to 5) → `return_deadline` |
 
-Every workflow includes one-click demo scenarios, loading and error states, cited source links,
+Each workflow includes one-click demo scenarios, loading and error states, cited source links,
 confidence and policy-reviewed dates, and an expandable **Powered by Pricemend** panel showing
 every tool call, its arguments, latency and actual JSON response.
 

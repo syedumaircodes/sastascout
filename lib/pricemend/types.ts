@@ -33,7 +33,7 @@ export interface PricemendStatus {
 }
 
 export interface WorkflowResponse<T = JsonObject> {
-  workflow: "compare" | "protection" | "returns";
+  workflow: "compare" | "protection" | "returns" | "recalls";
   /** The normalized view consumed by the UI; always derived from live tool output. */
   result: T;
   /** Every MCP call made while serving this request, in order. */

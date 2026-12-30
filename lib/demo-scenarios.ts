@@ -1,4 +1,4 @@
-import type { CompareRequest, ProtectionRequest, ReturnsRequest } from "./validation";
+import type { CompareRequest, ProtectionRequest, RecallsRequest, ReturnsRequest } from "./validation";
 
 export interface DemoScenario<T> {
   id: string;
@@ -85,6 +85,44 @@ export const PROTECTION_DEMOS: DemoScenario<ProtectionRequest>[] = [
       member: false,
       country: "US",
       check_recall: true,
+    },
+  },
+];
+
+export const RECALL_DEMOS: DemoScenario<RecallsRequest>[] = [
+  {
+    id: "recalled",
+    label: "Recalled hand warmer",
+    description: "Strong CPSC match with do-not-sell resale verdict",
+    request: {
+      mode: "single",
+      retailer: "Best Buy",
+      purchase_date: "2026-12-20",
+      items: [{ title: "CLAM OCH01 Rechargeable Hand Warmer", brand: "CLAM", model: "OCH01" }],
+    },
+  },
+  {
+    id: "clear",
+    label: "No recall found",
+    description: "Clear check on wireless headphones",
+    request: {
+      mode: "single",
+      retailer: "Best Buy",
+      purchase_date: "2026-12-20",
+      items: [{ title: "Sony WH-1000XM5 Wireless Headphones" }],
+    },
+  },
+  {
+    id: "batch",
+    label: "Batch inventory check",
+    description: "Screen three items against CPSC, FDA and NHTSA",
+    request: {
+      mode: "batch",
+      items: [
+        { label: "CLAM OCH01 Hand Warmer", title: "CLAM OCH01 Rechargeable Hand Warmer", brand: "CLAM", model: "OCH01" },
+        { label: "Sony WH-1000XM5", title: "Sony WH-1000XM5 Wireless Headphones" },
+        { label: "Graco Extend2Fit Base", brand: "Graco", model: "Extend2Fit" },
+      ],
     },
   },
 ];

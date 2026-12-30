@@ -65,6 +65,35 @@ export const returnsRequestSchema = z.object({
 });
 export type ReturnsRequest = z.infer<typeof returnsRequestSchema>;
 
+export const recallItemSchema = z
+  .object({
+    label: z.string().trim().max(120).optional(),
+    upc: z.string().trim().max(32).optional(),
+    title: z.string().trim().max(200).optional(),
+    brand: z.string().trim().max(80).optional(),
+    model: z.string().trim().max(80).optional(),
+    lot: z.string().trim().max(80).optional(),
+    receipt_line: z.string().trim().max(200).optional(),
+  })
+  .refine(
+    (item) => Boolean(item.upc || item.title || item.brand || item.model || item.lot || item.receipt_line),
+    "Provide at least one identifier (UPC, title, brand, model, lot or receipt line)",
+  );
+
+const isoDateSchema = z
+  .string()
+  .trim()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "Use an ISO date (YYYY-MM-DD)")
+  .refine((value) => !Number.isNaN(Date.parse(value)), "Use a valid date");
+
+export const recallsRequestSchema = z.object({
+  mode: z.enum(["single", "batch"]).default("single"),
+  retailer: z.string().trim().max(100).optional(),
+  purchase_date: isoDateSchema.optional(),
+  items: z.array(recallItemSchema).min(1).max(5, "Up to 5 items per batch"),
+});
+export type RecallsRequest = z.infer<typeof recallsRequestSchema>;
+
 export const statusQuerySchema = z.object({
   q: z.string().trim().min(1).max(100),
   country: z.string().trim().regex(/^[A-Za-z]{2}$/).optional(),
