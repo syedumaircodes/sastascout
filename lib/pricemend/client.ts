@@ -82,40 +82,56 @@ export class PricemendClient {
   }
 
   private async rpc(method: string, params: Record<string, unknown> = {}): Promise<JsonValue | undefined> {
-    const id = ++this.requestId;
-    const headers: Record<string, string> = {
-      "Content-Type": "application/json",
-      Accept: "application/json, text/event-stream",
-    };
-    if (this.apiKey) headers.Authorization = `Bearer ${this.apiKey}`;
-    if (this.sessionId) headers["Mcp-Session-Id"] = this.sessionId;
+    let lastError: unknown;
+    // All Pricemend tools are read-only, so retrying a transient transport failure is safe.
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const id = ++this.requestId;
+      const headers: Record<string, string> = {
+        "Content-Type": "application/json",
+        Accept: "application/json, text/event-stream",
+      };
+      if (this.apiKey) headers.Authorization = `Bearer ${this.apiKey}`;
+      if (this.sessionId) headers["Mcp-Session-Id"] = this.sessionId;
 
-    const response = await fetch(this.endpoint, {
-      method: "POST",
-      headers,
-      body: JSON.stringify({ jsonrpc: "2.0", id, method, params }),
-      cache: "no-store",
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-    });
+      try {
+        const response = await fetch(this.endpoint, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({ jsonrpc: "2.0", id, method, params }),
+          cache: "no-store",
+          signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+        });
 
-    const session = response.headers.get("mcp-session-id");
-    if (session) this.sessionId = session;
+        const session = response.headers.get("mcp-session-id");
+        if (session) this.sessionId = session;
 
-    const body = await response.text();
-    if (!response.ok) {
-      throw new PricemendError(
-        `Pricemend MCP returned HTTP ${response.status}${body ? `: ${body.slice(0, 240)}` : ""}`,
-      );
+        const body = await response.text();
+        if (!response.ok) {
+          const error = new PricemendError(
+            `Pricemend MCP returned HTTP ${response.status}${body ? `: ${body.slice(0, 240)}` : ""}`,
+          );
+          if (response.status < 500 && response.status !== 429) throw error;
+          lastError = error;
+          continue;
+        }
+
+        const message = parseSseOrJson(body, id);
+        if (!message) {
+          lastError = new PricemendError(`Pricemend MCP sent no response for ${method}`);
+          continue;
+        }
+        if (message.error) {
+          throw new PricemendError(message.error.message ?? `MCP error ${message.error.code ?? ""}`, method, message.error);
+        }
+        return message.result;
+      } catch (caught) {
+        if (caught instanceof PricemendError && !caught.message.includes("HTTP 5") && !caught.message.includes("HTTP 429")) {
+          throw caught;
+        }
+        lastError = caught;
+      }
     }
-
-    const message = parseSseOrJson(body, id);
-    if (!message) {
-      throw new PricemendError(`Pricemend MCP sent no response for ${method}`);
-    }
-    if (message.error) {
-      throw new PricemendError(message.error.message ?? `MCP error ${message.error.code ?? ""}`, method, message.error);
-    }
-    return message.result;
+    throw lastError;
   }
 
   async initialize(): Promise<JsonObject> {
