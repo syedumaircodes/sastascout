@@ -16,7 +16,10 @@ export async function GET(request: Request) {
     if (!parsed.success) return badRequest(parsed.error);
 
     const client = createPricemendClient();
-    const response = await client.callTool("find_store", parsed.data);
+    const response = await client.callTool("find_store", {
+      query: parsed.data.q,
+      ...(parsed.data.country ? { country: parsed.data.country } : {}),
+    });
     return NextResponse.json(
       { data: response, activity: client.activity },
       { headers: { "Cache-Control": "no-store" } },
